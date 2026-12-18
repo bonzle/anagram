@@ -122,20 +122,21 @@ button:disabled {
 
 #progress {
   font-family: "Press Start 2P", monospace;
-  font-size: 13px;
-  line-height: 1.8;
-  letter-spacing: 2px;
+  font-size: 10px;       /* smaller text (was 13px) */
+  line-height: 1.4;      /* tighter vertical spacing (was 1.8) */
+  letter-spacing: 1px;   /* tighter letter spacing (was 2px) */
   color: #ffd166;
   background-color: #0d0e1a;
   border: 2px dashed #ffd166;
-  padding: 14px;
+  padding: 8px 10px;     /* smaller inner box padding (was 14px) */
+  margin: 8px 0;         /* less space above/below */
   text-align: center;
   max-width: 100%;
   box-sizing: border-box;
   overflow-wrap: anywhere;
 }
 
-#statusMessage {
+statusMessage {
   font-size: 22px;
   color: #00f0ff;
   white-space: pre-line;
