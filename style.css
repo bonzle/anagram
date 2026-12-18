@@ -1,0 +1,156 @@
+body {
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 20px;
+  background-color: #0d0e1a;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #e2e8f0;
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-family: "Press Start 2P", monospace;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #ff3cac;
+  text-align: center;
+  text-shadow:
+    3px 3px 0px #1f1b38,
+    0 0 12px rgba(255, 60, 172, 0.7);
+}
+
+#setUp,
+#gamePlay {
+  width: 100%;
+  max-width: 440px;
+  background-color: #16182c;
+  border: 3px solid #00f0ff;
+  border-radius: 6px;
+  padding: 26px;
+  box-sizing: border-box;
+  box-shadow:
+    6px 6px 0px #080912,
+    0 0 18px rgba(0, 240, 255, 0.2);
+}
+
+input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin: 8px 0 16px;
+  background-color: #0d0e1a;
+  color: #00f0ff;
+  border: 2px solid #4c4f7a;
+  border-radius: 2px;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 22px;
+  letter-spacing: 1px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #ff3cac;
+  box-shadow: 0 0 8px rgba(255, 60, 172, 0.5);
+}
+
+button {
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  padding: 12px 16px;
+  margin-right: 8px;
+  margin-top: 8px;
+  border: 2px solid #00f0ff;
+  border-radius: 2px;
+  background-color: #1f2240;
+  color: #00f0ff;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #080912;
+  text-transform: uppercase;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #00f0ff;
+  color: #0d0e1a;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #080912;
+}
+
+button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #080912;
+}
+
+button:disabled {
+  background-color: #131422;
+  color: #4a4e69;
+  border-color: #2c2f4a;
+  box-shadow: 2px 2px 0px #080912;
+  cursor: not-allowed;
+}
+
+#yesbtn {
+  border-color: #39ff14;
+  color: #39ff14;
+}
+
+#yesbtn:hover:not(:disabled) {
+  background-color: #39ff14;
+  color: #0d0e1a;
+}
+
+#nobtn {
+  border-color: #ff3cac;
+  color: #ff3cac;
+}
+
+#nobtn:hover:not(:disabled) {
+  background-color: #ff3cac;
+  color: #0d0e1a;
+}
+
+#progress {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 3px;
+  color: #ffd166;
+  background-color: #0d0e1a;
+  border: 2px dashed #ffd166;
+  padding: 14px;
+  text-align: center;
+}
+
+#statusMessage {
+  font-size: 22px;
+  color: #00f0ff;
+  white-space: pre-line;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+}
+
+#choiceHint {
+  color: #ffd166;
+  letter-spacing: 1px;
+}
+
+#guessesLeft {
+  display: inline-block;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  background-color: #0d0e1a;
+  color: #ff3cac;
+  border: 2px solid #ff3cac;
+  padding: 8px 12px;
+}
