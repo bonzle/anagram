@@ -1,9 +1,10 @@
 class Anagram {
   constructor(userWord, userHint) {
-    this.word = userWord;
+    this.word = userWord.trim().toLowerCase();
     this.hint = userHint;
-    this.scrambled = this.scrambleWord(userWord);
+    this.scrambled = this.scrambleWord(this.word);
     this.numOfGuesses = 0;
+    this.bestLetters = Array.from({ length: this.word.length }, () => "_");
   }
 
   removeLetterAtIndex(word, index) {
@@ -35,20 +36,20 @@ class Anagram {
 
   help(rightWord, guess) {
     this.numOfGuesses++;
-    let rightLetters = "";
-    for (let i = 0; i < rightWord.length; i++) {
-      if (i < guess.length && rightWord.charAt(i) === guess.charAt(i)) {
-        rightLetters += guess.charAt(i);
-      } else {
-        rightLetters += "_";
-      }
-      if (i < rightWord.length - 1) {
-        rightLetters += " ";
+    const cleanWord = rightWord.trim().toLowerCase();
+    const cleanGuess = guess.trim().toLowerCase();
+
+    for (let i = 0; i < cleanWord.length; i++) {
+      if (i < cleanGuess.length && cleanWord.charAt(i) === cleanGuess.charAt(i)) {
+        this.bestLetters[i] = cleanGuess.charAt(i);
       }
     }
+
+    let rightLetters = this.bestLetters.join(" ");
     if (rightLetters.length < 1) {
-      rightLetters += "There are no letters in the right place.";
+      rightLetters = "There are no letters in the right place.";
     }
+
     if (this.numOfGuesses === 3) {
       const hint = document.getElementById("choiceHint");
       const yeshint = document.getElementById("yesbtn");
@@ -201,7 +202,7 @@ guessButton.addEventListener("click", function () {
   const guess = userInput.value;
   userInput.value = "";
 
-  if (guess === anagram.getWord()) {
+  if (guess.trim().toLowerCase() === anagram.getWord()) {
     guessButton.disabled = true;
     yesBtn.style.display = "none";
     noBtn.style.display = "none";
@@ -218,7 +219,7 @@ guessButton.addEventListener("click", function () {
   }
 
   status.textContent = "WRONG";
-  prog.textContent = anagram.help(anagram.getWord().toLowerCase(), guess);
+  prog.textContent = anagram.help(anagram.getWord(), guess);
   updateGuessesLeft();
 
   if (anagram.numOfGuesses >= MAX_GUESSES) {
@@ -244,6 +245,8 @@ yesBtn.addEventListener("click", function () {
     return;
   }
   hintDisplay.textContent = "YOUR HINT: " + anagram.hint;
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
   yesBtn.disabled = true;
   noBtn.disabled = true;
 });
@@ -253,6 +256,8 @@ noBtn.addEventListener("click", function () {
     return;
   }
   hintDisplay.textContent = "welp your loss";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
   yesBtn.disabled = true;
   noBtn.disabled = true;
 });
@@ -273,3 +278,4 @@ if (restart) {
   });
 }
 
+    
